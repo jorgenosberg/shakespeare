@@ -1,3 +1,5 @@
+![shakespeare](assets/shakespeare-header-image.png)
+
 # shakespeare
 
 > wherefore sparest thou thy tokens, when many might adorn thy reply?
