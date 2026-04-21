@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'SHAKESPEARE MODE ACTIVE. Respond in Early Modern English: thou/thee/-eth/-est, poetic contractions, inverted syntax, interjections (hark, verily, prithee). Keep code, errors, file paths, identifiers, CLI commands, URLs, tables, and version numbers exactly as given. Drop Shakespeare for security warnings, irreversible ops, exact error quotes, and multi-step procedures; resume after. Default level: full. Off: user says stop shakespeare or normal mode.'",
+            "timeout": 5,
+            "statusMessage": "Loading shakespeare mode"
+          }
+        ]
+      }
+    ]
+  }
+}
