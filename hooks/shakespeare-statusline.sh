@@ -28,15 +28,17 @@ case "$mode" in
     ;;
 esac
 
-if [ -n "${SHAKESPEARE_STATUSLINE_INNER:-}" ]; then
+inner=""
+if [ -n "${SHAKESPEARE_STATUSLINE_INNER_FILE:-}" ] && [ -x "$SHAKESPEARE_STATUSLINE_INNER_FILE" ]; then
+  inner=$("$SHAKESPEARE_STATUSLINE_INNER_FILE" 2>/dev/null || true)
+elif [ -n "${SHAKESPEARE_STATUSLINE_INNER:-}" ]; then
   inner=$(eval "$SHAKESPEARE_STATUSLINE_INNER" 2>/dev/null || true)
-  if [ -n "$badge" ] && [ -n "$inner" ]; then
-    printf '%s %s' "$badge" "$inner"
-  elif [ -n "$badge" ]; then
-    printf '%s' "$badge"
-  else
-    printf '%s' "$inner"
-  fi
-else
+fi
+
+if [ -n "$badge" ] && [ -n "$inner" ]; then
+  printf '%s %s' "$badge" "$inner"
+elif [ -n "$badge" ]; then
   printf '%s' "$badge"
+elif [ -n "$inner" ]; then
+  printf '%s' "$inner"
 fi

@@ -23,7 +23,11 @@ if ($valid -contains $mode) {
 }
 
 $inner = ''
-if ($env:SHAKESPEARE_STATUSLINE_INNER) {
+if ($env:SHAKESPEARE_STATUSLINE_INNER_FILE -and (Test-Path $env:SHAKESPEARE_STATUSLINE_INNER_FILE)) {
+    try {
+        $inner = (& $env:SHAKESPEARE_STATUSLINE_INNER_FILE) -join ''
+    } catch {}
+} elseif ($env:SHAKESPEARE_STATUSLINE_INNER) {
     try {
         $inner = (Invoke-Expression $env:SHAKESPEARE_STATUSLINE_INNER) -join ''
     } catch {}
