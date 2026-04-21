@@ -1,8 +1,31 @@
-![shakespeare](assets/shakespeare-header-image.png)
+<p align="center">
+  <img src="assets/shakespeare-header-image.png" alt="shakespeare" width="720" />
+</p>
 
-# shakespeare
+<h1 align="center">shakespeare</h1>
 
-> wherefore sparest thou thy tokens, when many might adorn thy reply?
+<p align="center">
+  <em>wherefore sparest thou thy tokens, when many might adorn thy reply?</em>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/jorgenosberg/shakespeare?color=5B3A8A" alt="License" /></a>
+  <a href="https://github.com/jorgenosberg/shakespeare/stargazers"><img src="https://img.shields.io/github/stars/jorgenosberg/shakespeare?style=flat&color=5B3A8A" alt="Stars" /></a>
+  <a href="https://github.com/jorgenosberg/shakespeare/commits/main"><img src="https://img.shields.io/github/last-commit/jorgenosberg/shakespeare?color=5B3A8A" alt="Last commit" /></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-5B3A8A" alt="Claude Code plugin" />
+  <img src="https://img.shields.io/badge/Codex%20CLI-plugin-5B3A8A" alt="Codex CLI plugin" />
+  <img src="https://img.shields.io/badge/Copilot-skill-5B3A8A" alt="GitHub Copilot skill" />
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> •
+  <a href="#levels">Levels</a> •
+  <a href="#commands">Commands</a> •
+  <a href="docs/statusline.md">Statusline</a> •
+  <a href="#credits">Credits</a>
+</p>
+
+---
 
 A Claude Code plugin that makes the agent answer in Early Modern English —
 thou, thee, verily, -eth, inverted syntax, the lot. Deliberately wastes
