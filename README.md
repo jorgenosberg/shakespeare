@@ -130,7 +130,7 @@ at project scope instead.
 - `/shakespeare-review` reviews a diff or PR with one ornate comment per
   finding.
 - `/shakespeare-help` prints a quick reference card.
-- `/shakespeare:expand <file>` rewrites a memory file (like `CLAUDE.md`)
+- `/shakespeare-expand <file>` rewrites a memory file (like `CLAUDE.md`)
   in Early Modern English. The original is saved to `<file>.original.md`.
 
 ## When it's useful

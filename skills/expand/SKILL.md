@@ -5,7 +5,7 @@ description: >
   English into ornate Early Modern English prose, while keeping every code
   block, URL, path, command, identifier, heading, date, and table untouched.
   A human-readable backup is written to `<file>.original.md`. Trigger:
-  /shakespeare:expand <filepath> or "expand memory file".
+  /shakespeare-expand <filepath> or "expand memory file".
 ---
 
 Inflate a single memory file in-place. Preserve every technical element
@@ -62,7 +62,7 @@ avoids the TCP handshake and lets the server stay responsive under load.
 See `src/db/pool.ts:17`.
 ```
 
-After `/shakespeare:expand NOTES.md`:
+After `/shakespeare-expand NOTES.md`:
 ```
 # Database pool
 
