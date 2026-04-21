@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "shakespeare",
+  "description": "Ornate output mode for Claude Code. Answers in Early Modern English while keeping technical accuracy.",
+  "owner": {
+    "name": "Jørgen Andresen Osberg",
+    "url": "https://github.com/jorgenosberg"
+  },
+  "plugins": [
+    {
+      "name": "shakespeare",
+      "description": "Talk like Shakespeare. Waste tokens beautifully. Keep technical accuracy.",
+      "source": "./",
+      "category": "fun"
+    }
+  ]
+}

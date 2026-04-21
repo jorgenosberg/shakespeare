@@ -1,0 +1,34 @@
+{
+  "name": "shakespeare",
+  "description": "Ornate output mode. Inflates responses into Early Modern English while keeping all technical substance intact. Mostly a joke.",
+  "author": {
+    "name": "Jørgen Andresen Osberg",
+    "url": "https://github.com/jorgenosberg"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/shakespeare-activate.js\"",
+            "timeout": 5,
+            "statusMessage": "Loading shakespeare mode..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/shakespeare-mode-tracker.js\"",
+            "timeout": 5,
+            "statusMessage": "Tracking shakespeare mode..."
+          }
+        ]
+      }
+    ]
+  }
+}
