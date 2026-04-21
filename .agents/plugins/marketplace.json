@@ -1,0 +1,20 @@
+{
+  "name": "shakespeare-repo",
+  "interface": {
+    "displayName": "Shakespeare"
+  },
+  "plugins": [
+    {
+      "name": "shakespeare",
+      "source": {
+        "source": "local",
+        "path": "./plugins/shakespeare"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Fun"
+    }
+  ]
+}
