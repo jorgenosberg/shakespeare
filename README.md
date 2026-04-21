@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/jorgenosberg/shakespeare?color=5B3A8A" alt="License" /></a>
-  <a href="https://github.com/jorgenosberg/shakespeare/stargazers"><img src="https://img.shields.io/github/stars/jorgenosberg/shakespeare?style=flat&color=5B3A8A" alt="Stars" /></a>
-  <a href="https://github.com/jorgenosberg/shakespeare/commits/main"><img src="https://img.shields.io/github/last-commit/jorgenosberg/shakespeare?color=5B3A8A" alt="Last commit" /></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
+  <a href="https://github.com/jorgenosberg/shakespeare/stargazers"><img src="https://img.shields.io/github/stars/jorgenosberg/shakespeare?style=flat" alt="Stars" /></a>
+  <a href="https://github.com/jorgenosberg/shakespeare/commits/main"><img src="https://img.shields.io/github/last-commit/jorgenosberg/shakespeare" alt="Last commit" /></a>
 </p>
 
 <p align="center">
