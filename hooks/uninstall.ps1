@@ -6,6 +6,7 @@ $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $claudeDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
 $settings  = Join-Path $claudeDir 'settings.json'
 $flag      = Join-Path $claudeDir '.shakespeare-active'
+$innerFile = Join-Path $claudeDir 'shakespeare-statusline-inner.ps1'
 
 if (-not (Test-Path $settings)) {
     Write-Host "shakespeare: no settings.json at $settings — nothing to uninstall."
@@ -22,25 +23,32 @@ const fs = require('fs');
 const [,, settingsPath, hooksDir] = process.argv;
 
 const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
-if (!settings.hooks) { console.log('shakespeare: no hooks present.'); process.exit(0); }
-
 let changed = false;
-for (const event of Object.keys(settings.hooks)) {
-  const groups = settings.hooks[event] || [];
-  const filtered = groups
-    .map(group => ({
-      ...group,
-      hooks: (group.hooks || []).filter(h => !(h.command || '').includes(hooksDir)),
-    }))
-    .filter(group => (group.hooks || []).length > 0);
-  if (JSON.stringify(filtered) !== JSON.stringify(groups)) changed = true;
-  if (filtered.length === 0) delete settings.hooks[event];
-  else settings.hooks[event] = filtered;
+
+if (settings.hooks) {
+  for (const event of Object.keys(settings.hooks)) {
+    const groups = settings.hooks[event] || [];
+    const filtered = groups
+      .map(group => ({
+        ...group,
+        hooks: (group.hooks || []).filter(h => !(h.command || '').includes(hooksDir)),
+      }))
+      .filter(group => (group.hooks || []).length > 0);
+    if (JSON.stringify(filtered) !== JSON.stringify(groups)) changed = true;
+    if (filtered.length === 0) delete settings.hooks[event];
+    else settings.hooks[event] = filtered;
+  }
+  if (Object.keys(settings.hooks).length === 0) delete settings.hooks;
 }
 
 if (settings.statusLine && typeof settings.statusLine.command === 'string' &&
     settings.statusLine.command.includes(hooksDir)) {
-  delete settings.statusLine;
+  if (settings._shakespeareStatusLineBackup) {
+    settings.statusLine = settings._shakespeareStatusLineBackup;
+    delete settings._shakespeareStatusLineBackup;
+  } else {
+    delete settings.statusLine;
+  }
   changed = true;
 }
 
@@ -50,4 +58,5 @@ console.log(changed ? 'shakespeare: hooks removed.' : 'shakespeare: nothing to r
 
 $nodeScript | node - $settings $scriptDir
 
-if (Test-Path $flag) { Remove-Item -LiteralPath $flag -Force }
+if (Test-Path $flag)      { Remove-Item -LiteralPath $flag      -Force }
+if (Test-Path $innerFile) { Remove-Item -LiteralPath $innerFile -Force }
