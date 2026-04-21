@@ -1,0 +1,11 @@
+{
+  "_comment": "Oh My Posh segment for shakespeare. Reads ~/.claude/.shakespeare-active and renders [BARD:FULL]-style badge. Merge this segment into the `blocks[].segments` array of your oh-my-posh theme JSON.",
+  "type": "command",
+  "style": "plain",
+  "foreground": "#8a2be2",
+  "properties": {
+    "shell": "bash",
+    "command": "flag=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.shakespeare-active\"; [ -s \"$flag\" ] || exit 0; mode=$(tr -d '[:space:]' < \"$flag\"); [ -n \"$mode\" ] && printf '[BARD:%s]' \"$(printf '%s' \"$mode\" | tr '[:lower:]' '[:upper:]')\""
+  },
+  "template": "{{ .Output }} "
+}
