@@ -1,0 +1,24 @@
+# Starship preset for shakespeare.
+# Reads ~/.claude/.shakespeare-active and prints [BARD:FULL]-style badge.
+#
+# Install:
+#   1. Append this block to your ~/.config/starship.toml.
+#   2. Add "$custom" (or "$custom.shakespeare") to your `format = ...` line
+#      so Starship renders the segment. Example:
+#
+#        format = """$username$hostname$directory$git_branch$custom$character"""
+#
+# Hide when no mode is active (flag file missing or empty).
+
+[custom.shakespeare]
+command = """
+  flag="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.shakespeare-active"
+  [ -s "$flag" ] || exit 0
+  mode=$(tr -d '[:space:]' < "$flag")
+  [ -n "$mode" ] && printf '%s' "$mode" | tr '[:lower:]' '[:upper:]'
+"""
+when = """ test -s "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.shakespeare-active" """
+shell = ["bash", "--noprofile", "--norc"]
+format = "[\\[BARD:$output\\]]($style) "
+style = "bold purple"
+description = "Active shakespeare mode badge"
