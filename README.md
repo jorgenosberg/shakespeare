@@ -74,15 +74,22 @@ cd shakespeare
 
 # macOS / Linux
 bash hooks/install.sh
-bash hooks/install.sh --statusline
+bash hooks/install.sh --statusline       # add our badge as the Claude Code statusLine
+bash hooks/install.sh --wrap-statusline  # wrap an existing statusLine (prepends badge)
 
 # Windows
 powershell -File hooks\install.ps1
 powershell -File hooks\install.ps1 -Statusline
+powershell -File hooks\install.ps1 -WrapStatusline
 ```
 
 Requires Node on your PATH. Uninstall with `bash hooks/uninstall.sh` or
 `powershell -File hooks\uninstall.ps1`.
+
+Using Starship, Powerlevel10k, Oh My Posh, tmux, or a plain bash/zsh
+prompt? Drop-in presets live under `presets/`. See
+[`docs/statusline.md`](docs/statusline.md) for the full integration
+guide.
 
 ### Codex CLI
 
