@@ -104,6 +104,17 @@ same command also works against a local clone if you're developing:
 codex plugin marketplace add ./path/to/shakespeare
 ```
 
+Windows note: the Codex plugin bundle uses symlinks to share the skill
+tree with Claude Code. Git needs symlink support enabled before cloning:
+
+```powershell
+git config --global core.symlinks true
+# Developer Mode or an elevated shell is required for Git to create the symlinks.
+```
+
+Without this, the symlinked skills will land as plain text files
+containing their target path and Codex won't load them.
+
 ### GitHub Copilot
 
 Requires GitHub CLI 2.90 or later. For a user-scope install that applies
@@ -139,6 +150,18 @@ at project scope instead.
 - Demos, talks, conference slides, readme intros.
 - Annoying your coworkers during pairing sessions.
 - Not for production code review. Use caveman for that.
+
+## Verifying the plugin tree
+
+If you're developing or packaging the repo, run the tree check:
+
+```bash
+bash tests/verify-plugin-tree.sh
+```
+
+It validates the Claude and Codex plugin manifests, confirms every
+bundled skill symlink resolves to a real `SKILL.md`, and checks that
+every top-level skill has a `name:` frontmatter field.
 
 ## How it works
 
