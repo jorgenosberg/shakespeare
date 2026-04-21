@@ -1,0 +1,36 @@
+{
+  "name": "shakespeare",
+  "version": "0.1.0",
+  "description": "Ornate output mode. Inflates responses into Early Modern English while keeping technical accuracy.",
+  "author": {
+    "name": "Jørgen Andresen Osberg",
+    "url": "https://github.com/jorgenosberg"
+  },
+  "homepage": "https://github.com/jorgenosberg/shakespeare",
+  "repository": "https://github.com/jorgenosberg/shakespeare",
+  "license": "MIT",
+  "keywords": [
+    "fun",
+    "writing",
+    "shakespeare",
+    "ornate"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Shakespeare",
+    "shortDescription": "Talk like Shakespeare. Waste tokens beautifully.",
+    "longDescription": "Ornate output mode. Inflates responses into Early Modern English — thou, thee, -eth, -est, inverted syntax, rhetorical flourish — while keeping every code block, error, path, and identifier exact.",
+    "developerName": "Jørgen Andresen Osberg",
+    "category": "Fun",
+    "capabilities": [
+      "Write"
+    ],
+    "websiteURL": "https://github.com/jorgenosberg/shakespeare",
+    "privacyPolicyURL": "https://github.com/jorgenosberg/shakespeare/blob/main/README.md",
+    "termsOfServiceURL": "https://github.com/jorgenosberg/shakespeare/blob/main/LICENSE",
+    "defaultPrompt": [
+      "Use shakespeare mode. Respond in Early Modern English. Keep technical accuracy."
+    ],
+    "brandColor": "#5B3A8A"
+  }
+}
