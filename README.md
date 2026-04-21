@@ -12,9 +12,18 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/jorgenosberg/shakespeare?color=5B3A8A" alt="License" /></a>
   <a href="https://github.com/jorgenosberg/shakespeare/stargazers"><img src="https://img.shields.io/github/stars/jorgenosberg/shakespeare?style=flat&color=5B3A8A" alt="Stars" /></a>
   <a href="https://github.com/jorgenosberg/shakespeare/commits/main"><img src="https://img.shields.io/github/last-commit/jorgenosberg/shakespeare?color=5B3A8A" alt="Last commit" /></a>
-  <img src="https://img.shields.io/badge/Claude%20Code-plugin-5B3A8A" alt="Claude Code plugin" />
-  <img src="https://img.shields.io/badge/Codex%20CLI-plugin-5B3A8A" alt="Codex CLI plugin" />
-  <img src="https://img.shields.io/badge/Copilot-skill-5B3A8A" alt="GitHub Copilot skill" />
+</p>
+
+<p align="center">
+  <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-D97757?logo=claude&logoColor=fff" alt="Claude Code" /></a>
+  <a href="#codex-cli"><img src="https://custom-icon-badges.demolab.com/badge/Codex%20CLI-74aa9c?logo=openai&logoColor=white" alt="Codex CLI" /></a>
+  <a href="#github-copilot"><img src="https://img.shields.io/badge/GitHub%20Copilot-000?logo=githubcopilot&logoColor=fff" alt="GitHub Copilot" /></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Bash-4EAA25?logo=gnubash&logoColor=fff" alt="Bash" />
+  <img src="https://custom-icon-badges.demolab.com/badge/PowerShell-5391FE?logo=powershell-white&logoColor=fff" alt="PowerShell" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript" />
 </p>
 
 <p align="center">
